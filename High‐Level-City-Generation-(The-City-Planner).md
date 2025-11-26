@@ -25,7 +25,51 @@ Raw Voronoi cells are mathematically infinite or extend well beyond the sector b
 * **Logic:** The algorithm slices the polygon against each of the four edges of the city's bounding box iteratively.
 * **Result:** This ensures every plot is perfectly contained within the city limits, creating a clean "sector" edge.
 
-[INSERT CODE SNIPPET HERE: A snippet from ClipPolygonSutherlandHodgman.cs showing the loop that slices the vertices]
+```csharp
+    /// <summary>
+    /// Clips a polygon against a single infinite clipping edge.
+    /// </summary>
+    /// <param name="subjectPolygon">The input polygon vertices.</param>
+    /// <param name="clipEdgeP1">Start point of the clipping edge vector.</param>
+    /// <param name="clipEdgeP2">End point of the clipping edge vector. "Inside" is to its left.</param>
+    /// <returns>The list of vertices of the polygon clipped against this single edge.</returns>
+    private static List<Vector2> ClipAgainstEdge(List<Vector2> subjectPolygon, Vector2 clipEdgeP1, Vector2 clipEdgeP2)
+    {
+        var outputList = new List<Vector2>();
+        if (subjectPolygon.Count == 0) return outputList;
+
+        // 's' is the start point of the current subject polygon edge. Initialize with the last vertex.
+        Vector2 s = subjectPolygon[subjectPolygon.Count - 1];
+
+        foreach (Vector2 e in subjectPolygon)
+        {
+            // 'e' is the end point of the current subject polygon edge.
+            bool s_inside = IsInsideClipEdge(clipEdgeP1, clipEdgeP2, s);
+            bool e_inside = IsInsideClipEdge(clipEdgeP1, clipEdgeP2, e);
+
+            // Case 1: Both points are inside -> only add the end point 'e'.
+            if (s_inside && e_inside)
+            {
+                outputList.Add(e);
+            }
+            // Case 2: Start is inside, end is outside -> add the intersection point.
+            else if (s_inside && !e_inside)
+            {
+                outputList.Add(CalculateIntersectionPoint(clipEdgeP1, clipEdgeP2, s, e));
+            }
+            // Case 3: Start is outside, end is inside -> add the intersection point, then the end point 'e'.
+            else if (!s_inside && e_inside)
+            {
+                outputList.Add(CalculateIntersectionPoint(clipEdgeP1, clipEdgeP2, s, e));
+                outputList.Add(e);
+            }
+            // Case 4: Both points are outside -> do nothing.
+
+            s = e; // Advance to the next edge.
+        }
+        return outputList;
+    }
+```
 
 ### Step C: Street Generation (Polygon Shrinking)
 Once the cells are clipped, they represent property lines that touch each other. To create streets:
@@ -43,7 +87,9 @@ I discard plots based on three criteria to prevent geometric artifacts:
 2.  **Edge Length:** Are any sides too short to fit a modular wall segment?
 3.  **Acute Angles:** Does the plot feature angles sharper than 30 degrees? (These cause mesh generation issues).
 
-[INSERT IMAGE HERE: A top-down view of the final generated plots (the yellow outlines) on the map]
+<img alt="image" src="https://github.com/user-attachments/assets/b01e1531-76ee-4220-8ee8-690e728a153c" />
+
+*A top-down view of the final generated plots on the map | Red Vertex Seeds -> Green Delaunay Triangles -> Blue Voronoi Cells -> Yellow Validated Plots.*
 
 ---
 
