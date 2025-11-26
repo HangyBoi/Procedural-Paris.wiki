@@ -10,8 +10,8 @@ Its responsibility is to construct a watertight, culturally accurate 18th-centur
 ## 1. The Building Anatomy
 The generation process is modular, constructing the building vertically layer-by-layer. This ensures that even on complex polygon shapes, the building maintains architectural logic.
 
-[INSERT IMAGE HERE: Use the 'Parisian Building_Edit.jpg' showing the annotated facade breakdown]
-*(Caption: Breakdown of the procedural building layers: Ground Floor, Middle Floors, Cornices, and Multi-stage Roof)*
+![Parisian Building_Edit](https://github.com/user-attachments/assets/a5ef2ea5-510c-454f-99a9-97cff9002b02)
+*Breakdown of the procedural building layers: Ground Floor, Middle Floors, Cornices, and Multi-stage Roof*
 
 ### The Generation Loop (`GenerateBuilding`)
 The system executes the following pass order:
