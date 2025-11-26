@@ -1,5 +1,3 @@
-# Page 1: High-Level City Generation (The City Planner)
-
 ## Overview
 The entry point of the system is the `CitySectorGenerator`. Think of this component as the **Urban Planner**. Its responsibility is not to build the buildings, but to designate *where* they can be built.
 
