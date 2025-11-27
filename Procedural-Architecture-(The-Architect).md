@@ -5,6 +5,8 @@ Its responsibility is to construct a watertight, culturally accurate 18th-centur
 
 **Core Script:** `PolygonBuildingGenerator.cs`
 
+![PolygonBuildingGeneratorShowcase_2](https://github.com/user-attachments/assets/dc6ef750-0a31-4c11-9276-a8dfae0e62f7)
+
 ---
 
 ## 1. The Building Anatomy
@@ -35,15 +37,16 @@ For every edge of the building footprint:
 ### Corner Handling
 Corners on Voronoi cells can range from acute (<60°) to obtuse (>120°).
 * **Logic:** The `CornerGenerator` calculates the angle bisector at each vertex.
-* **Mesh Selection:** Based on the angle, it places appropriate corner meshes (e.g., Quoins) or adjusts the wall endpoints to prevent "Z-fighting" or mesh intersection at sharp corners.
+* **Mesh Selection:** Based on the angle, it places appropriate corner meshes (e.g., Quoins/Chimneys) or adjusts the wall endpoints to prevent "Z-fighting" or mesh intersection at sharp corners.
 
 ---
 
 ## 3. Procedural Roof Generation (The Algorithm)
 The most technically complex aspect of this project is the **Mansard Roof**. Unlike the walls, the roof is not made of prefabs. It is a procedural mesh generated at runtime to fit the specific irregular polygon of the building.
 
-[INSERT IMAGE HERE: Use the 'Procedural Roof_Edit.jpg' showing the exploded view of the roof layers]
-*(Caption: The procedural roof pipeline: Wall Edge -> Mansard Strip -> Attic Strip -> Flat Cap)*
+<img alt="Procedural Roof_Edit" src="https://github.com/user-attachments/assets/0bc57450-733c-46ec-9838-533da2f1b82e" />
+
+*The procedural roof pipeline: Wall Edge -> Mansard Strip -> Attic Strip -> Flat Cap -> Windows Placement*
 
 ### The "Inset & Raise" Pipeline
 The `RoofGenerator` script uses a recursive loop to build the roof tiers:
@@ -70,8 +73,6 @@ A critical requirement for Level Design tools is non-destructive editing. The bu
 **Component:** `BuildingInstanceDataManager.cs`
 
 This script acts as a database for the generated building. It stores references to every instantiated module (windows, wall segments, roof pieces). This allows for **O(1)** modification of specific elements without regenerating the entire building geometry.
-
-[INSERT GIF HERE: A GIF of you using the Editor Tool to drag vertex handles and resize the building in real-time]
 
 **Capabilities:**
 * **Style Swapping:** Changing a building from "Grey Limestone" to "Red Brick" instantly updates the material references on all child renderers.
