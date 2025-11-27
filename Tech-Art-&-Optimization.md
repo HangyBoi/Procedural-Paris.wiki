@@ -54,6 +54,7 @@ To handle complex geometry, I integrated the **Mesh Optimizer** package (based o
 
 <img alt="image" src="https://github.com/user-attachments/assets/8dae7702-57e7-44b1-b97a-f7ada0c29b3e" />
 
+*Zoom-In to see Performance Stats*
 ---
 
 ## 4. Visual Effects
