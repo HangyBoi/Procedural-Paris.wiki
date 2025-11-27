@@ -18,7 +18,7 @@ To solve this, I implemented a **Triplanar Mapping** solution using Unity Shader
 
 <img alt="image" src="https://github.com/user-attachments/assets/6859b06d-b14a-4fa6-92fa-45f450cc0a0d" />
 
-*Attic Roof (Top): Triplanar Shader - Correct. Mansard Roof (Bottom): Stretched UVs - Wrong.*
+*Attic Roof (Top): Triplanar Shader - Correct | Mansard Roof (Bottom): Stretched UVs - Wrong.*
 
 ---
 
