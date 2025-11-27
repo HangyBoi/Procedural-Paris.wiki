@@ -14,7 +14,7 @@ A major challenge in procedural generation is UV mapping. Since the building foo
 To solve this, I implemented a **Triplanar Mapping** solution using Unity Shader Graph.
 * **Logic:** Instead of relying on mesh UVs, the shader projects textures based on the world-space position of the fragments.
 * **Implementation:** The shader samples the texture three times (X, Y, Z axes) and blends them based on the surface normal.
-* [cite_start]**Result:** Roof tiles, cobblestones, and brickwork maintain a consistent physical scale regardless of how large, small, or distorted the underlying procedural mesh becomes.
+* **Result:** Roof tiles, cobblestones, and brickwork maintain a consistent physical scale regardless of how large, small, or distorted the underlying procedural mesh becomes.
 
 <img alt="image" src="https://github.com/user-attachments/assets/6859b06d-b14a-4fa6-92fa-45f450cc0a0d" />
 
