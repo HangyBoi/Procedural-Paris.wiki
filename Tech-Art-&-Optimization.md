@@ -29,7 +29,8 @@ To achieve the specific 18th-century Parisian aesthetic, the system uses a modul
 * **Texture Atlasing:** Where possible, modular elements share texture atlases to reduce draw calls and material swaps.
 * **LOD Groups:** High-fidelity props (like the ironwork balconies) are heavy on geometry. I implemented aggressive **LOD (Level of Detail) Groups** to cull these details at a distance, preserving the silhouette while saving vertex processing costs.
 
-<img width="1128" height="698" alt="image" src="https://github.com/user-attachments/assets/91ba4e2e-d6e8-44d6-a247-a5b8ff144f83" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/91ba4e2e-d6e8-44d6-a247-a5b8ff144f83" />
 
 *LOD groups implemented for heavy meshes with help of MeshOptimizer plugin.*
 
