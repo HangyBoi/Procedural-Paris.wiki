@@ -79,4 +79,4 @@ This script acts as a database for the generated building. It stores references 
 * **Toggle Visibility:** Designers can turn off specific corner elements or windows if they block a gameplay path.
 * **Real-Time Reshaping:** Using the custom Editor Tool (`PolygonBuildingGeneratorEditor`), I can drag vertices to reshape the footprint, and the entire Facade and Roof system recalculates instantly.
 
-> **Next Page:** [Tech Art: Shaders & Optimization](LINK_TO_NEXT_WIKI_PAGE)
+> **Next Page:** [Tech Art: Shaders & Optimization](https://github.com/HangyBoi/Procedural-Paris/wiki/Tech-Art-&-Optimization)
