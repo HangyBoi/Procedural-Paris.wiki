@@ -96,4 +96,4 @@ Once a plot is generated and validated, the **City Planner** instantiates the **
 
 It passes the 2D coordinates (the footprint) to the building generator and assigns a **Building Style** (Scriptable Object). This keeps the *Layout Logic* completely decoupled from the *Mesh Generation Logic*.
 
-> **Next Page:** [Read how the Architect constructs the 3D Building](LINK_TO_NEXT_WIKI_PAGE)
+> **Next Page:** [Read how the Architect constructs the 3D Building](https://github.com/HangyBoi/Procedural-Paris/wiki/Procedural-Architecture-(The-Architect))
